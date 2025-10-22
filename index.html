@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="강철공무원 러닝페스타 일정 · 쇼핑리스트 · 준비물 체크리스트">
+    <title>강철공무원 러닝페스타</title>
+    <link rel="icon" href="/assets/favicon.svg">
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- lucide icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50: '#eef2ff',
+                100: '#e0e7ff',
+                200: '#c7d2fe',
+                300: '#a5b4fc',
+                400: '#818cf8',
+                500: '#6366f1',
+                600: '#4f46e5',
+                700: '#4338ca',
+                800: '#3730a3',
+                900: '#312e81'
+              },
+              accent: {
+                500: '#22c55e',
+                600: '#16a34a'
+              },
+              warm: { 500: '#f59e0b' }
+            },
+            fontFamily: {
+              sans: ['ui-sans-serif','system-ui','Apple SD Gothic Neo','Malgun Gothic','Segoe UI','Roboto','Noto Sans KR','Helvetica Neue','Arial','sans-serif']
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      html { scroll-behavior: smooth; }
+      .k-card { border-radius: 16px; box-shadow: 0 10px 30px rgba(2,6,23,.08); }
+      .k-glass { background: rgba(255,255,255,.78); backdrop-filter: blur(10px); }
+      .dark .k-glass { background: rgba(2,6,23,.6); }
+      .k-tilt { transition: transform .2s ease, box-shadow .2s ease; }
+      .k-tilt:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(2,6,23,.14); }
+      .k-chip { display:inline-flex; align-items:center; gap:.375rem; padding:.25rem .6rem; font-size:.75rem; border-radius:9999px; border:1px solid rgba(148,163,184,.4); background:rgba(255,255,255,.75); }
+      .dark .k-chip { background: rgba(2,6,23,.5); border-color: rgba(71,85,105,.6); }
+      .k-badge { font-size:.7rem; padding:.2rem .5rem; border-radius:.5rem; border:1px solid rgba(148,163,184,.5); }
+      .k-row { transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease; }
+      .k-row:hover { background: rgba(99,102,241,.08); transform: translateY(-1px); }
+      .dark .k-row:hover { background: rgba(99,102,241,.18); }
+      .k-dot { width:.75rem; height:.75rem; border-radius:9999px; }
+      .k-timeline { position:relative; }
+      .k-timeline::before{ content:''; position:absolute; left:1rem; top:0; bottom:0; width:2px; background: linear-gradient(180deg, rgba(99,102,241,.2), rgba(34,197,94,.2)); }
+      .k-timeblock { margin-left:2.25rem; }
+      .k-timehead { position:sticky; top:4.25rem; z-index:10; }
+      mark { background: rgba(250, 204, 21, .35); padding: 0 .2em; border-radius: .25rem; }
+    </style>
+    <script>
+      const DATA = {"title": "강철공무원 러닝페스타", "subtitle": "보은 · 괴산 · 청주 | 11. 1.(토) ~ 11. 2.(일)", "whenWhere": "11. 1.(토) ~ 2.(일) / 보은, 괴산, 청주", "updated": "2025-10-22", "days": [{"name": "DAY 1", "rows": [["10:30 ~ 12:30", "120‘", "→ 보은군 공설운동장", "밥 알아서 간단하게 먹고오기"], ["12:30 ~ 13:00", "30‘", "참가자 등록", ""], ["13:00 ~ 14:00", "60‘", "몸풀기 및 행사장 구경", ""], ["14:00 ~ 14:40", "40‘", "5km 스타트", ""], ["14:40 ~ 14:50", "10‘", "→ 조마루 감자탕(도보)", ""], ["14:50 ~ 15:30", "40‘", "조마루 감자탕에서 밥", "안 열었을 시, 부대찌개나 양평해장국"], ["15:30 ~ 15:40", "10‘", "→ 보은군 공설운동장(도보)", ""], ["16:00 ~ 17:00", "60‘", "노라조, 에픽하이 무대 관람", ""], ["17:00 ~ 17:10", "10‘", "→ 보은농협 하나로마트", ""], ["17:10 ~ 17:40", "30‘", "저녁 장보기", ""], ["17:40 ~ 18:10", "30‘", "→ 캠프클럽", ""], ["18:10 ~", "", "바비큐, 술먹기, 불멍 등등", ""]]}, {"name": "DAY 2", "rows": [["11:00", "", "체크아웃", ""], ["11:00 ~ 11:50", "50‘", "→ 대한민국 명장이 만든 명장국밥 효촌점", ""], ["11:50 ~ 12:30", "40‘", "해장(짬뽕순대국밥 등)", ""], ["12:30 ~ 12:40", "10‘", "→ 우리베이커리", "나 초코케이크 살거임, 무조건"], ["12:40 ~ 13:40", "60‘", "위드포레스트(카페)", ""], ["13:40 ~ 15:00", "80‘", "→ 당진시청", ""]]}], "shopping": ["고기", "버섯", "일회용품", "소세지", "술", "쌈채소", "물", "양파", "음료", "마늘", "라면", "고추", "과자"], "checklist": ["잘 때 입을 옷", "모자(2일차에 쓸거면)", "마시멜로", "일상복(갈아입을)", "정신머리", "고구마 및 은박지", "세면도구", "스피커"]};
+      const themeStore = { get: () => localStorage.getItem('theme') || 'light', set: (t) => localStorage.setItem('theme', t) };
+      if (themeStore.get() === 'dark') document.documentElement.classList.add('dark');
+      const CHECK_KEY = 'runner_festa_checked_v3';
+      const loadChecks = () => JSON.parse(localStorage.getItem(CHECK_KEY) || '{}');
+      const saveChecks = (obj) => localStorage.setItem(CHECK_KEY, JSON.stringify(obj));
+
+      function parseStartHour(s) {
+        if (!s) return 0;
+        const m = s.match(/(\\d{1,2}):(\\d{2})/);
+        if (!m) return 0;
+        const h = parseInt(m[1], 10);
+        return isNaN(h) ? 0 : h;
+      }
+      function groupByHour(rows) {
+        const groups = {};
+        rows.forEach(r => {
+          const h = parseStartHour(r[0]);
+          const key = (h < 10 ? '0'+h : ''+h) + '시';
+          if (!groups[key]) groups[key] = [];
+          groups[key].push(r);
+        });
+        return Object.entries(groups).sort((a,b) => a[0].localeCompare(b[0]));
+      }
+      function hourColors(hour2) {
+        const h = parseInt(hour2,10);
+        if (h < 12) return { dot:'bg-brand-500', badge:'border-brand-500 text-brand-700 bg-brand-50 dark:text-brand-200 dark:bg-brand-900/40' };
+        if (h < 16) return { dot:'bg-accent-600', badge:'border-accent-600 text-accent-700 bg-emerald-50 dark:text-emerald-200 dark:bg-emerald-900/30' };
+        return { dot:'bg-warm-500', badge:'border-warm-500 text-amber-700 bg-amber-50 dark:text-amber-200 dark:bg-amber-900/30' };
+      }
+      function rowHTML(row, hourLabel) {
+        const time = row[0], dur = row[1], what = row[2], note = row[3] || '';
+        const colors = hourColors(hourLabel.slice(0,2));
+        return `<div class="k-row rounded-xl border border-slate-200/70 dark:border-slate-800/70 bg-white/90 dark:bg-slate-900/70 p-3 md:p-4 flex flex-col gap-1">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="k-badge ${colors.badge}">${time}</span>
+                    ${dur ? `<span class="k-badge ${colors.badge}">${dur}</span>` : ''}
+                    <span class="text-sm opacity-70 ml-auto">${note}</span>
+                  </div>
+                  <div class="text-base md:text-[1.05rem] font-medium">${what}</div>
+                </div>`;
+      }
+      function timeBlockHTML(hourLabel, rows) {
+        const colors = hourColors(hourLabel.slice(0,2));
+        const items = rows.map(r => rowHTML(r, hourLabel)).join('');
+        return `<div class="k-timeblock space-y-2">
+                  <div class="k-timehead k-chip bg-white/80 dark:bg-slate-900/70 border ${colors.badge} sticky">
+                    <span class="k-dot ${colors.dot}"></span>
+                    <strong>${hourLabel}</strong>
+                  </div>
+                  <div class="space-y-2">${items}</div>
+                </div>`;
+      }
+      function renderDay(containerId, day) {
+        const mount = document.getElementById(containerId);
+        const grouped = groupByHour(day.rows);
+        mount.innerHTML = grouped.map(([label, rows]) => timeBlockHTML(label, rows)).join('');
+      }
+      function renderShopping() {
+        document.getElementById('shopping').innerHTML = DATA.shopping.map(it => `
+          <div class="border rounded-xl px-3 py-2 bg-white/90 dark:bg-slate-900/70 hover:border-brand-500 hover:shadow-md transition">${it}</div>
+        `).join('');
+      }
+      function renderChecklist() {
+        const store = loadChecks();
+        const html = DATA.checklist.map((it) => `
+          <label class="flex items-center gap-2 border rounded-xl px-3 py-2 bg-white/90 dark:bg-slate-900/70 hover:border-accent-600 transition">
+            <input class="accent-brand-600 scale-110" type="checkbox" data-key="${it}" ${store[it] ? 'checked' : ''}>
+            <span>${it}</span>
+          </label>
+        `).join('');
+        const el = document.getElementById('checklist');
+        el.innerHTML = html;
+        el.querySelectorAll('input[type=checkbox]').forEach(ch => ch.addEventListener('change', (e) => {
+          const k = e.target.getAttribute('data-key');
+          const st = loadChecks();
+          st[k] = e.target.checked;
+          saveChecks(st);
+          updateProgress();
+        }));
+        updateProgress();
+      }
+      function updateProgress() {
+        const st = loadChecks();
+        const total = DATA.checklist.length;
+        const done = Object.values(st).filter(Boolean).length;
+        document.getElementById('progress').textContent = `${done} / ${total}`;
+      }
+      function renderDays(filter='') {
+        const f = filter.toLowerCase();
+        const filtered = {
+          day1: { ...DATA.days[0], rows: DATA.days[0].rows.filter(r => r.some(c => (c||'').toLowerCase().includes(f))) },
+          day2: { ...DATA.days[1], rows: DATA.days[1].rows.filter(r => r.some(c => (c||'').toLowerCase().includes(f))) }
+        };
+        renderDay('day1', filtered.day1);
+        renderDay('day2', filtered.day2);
+      }
+    </script>
+  <style>
+/* === Horizontal headings & mobile readability === */
+h1, .title { writing-mode: horizontal-tb !important; text-orientation: mixed !important; line-height:1.25; letter-spacing:-.02em; font-weight:800; font-size:clamp(22px,6vw,40px); }
+h2, .subtitle { writing-mode: horizontal-tb !important; text-orientation: mixed !important; font-size:clamp(16px,4.2vw,22px); line-height:1.35; }
+body{ -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; text-rendering:optimizeLegibility; }
+/* === Supplies checklist row === */
+.supplies-row{
+  display:grid; grid-template-columns: 1fr 1fr 1.4fr; gap:10px;
+  align-items:center; border:1px solid rgba(0,0,0,.08); border-radius:12px; padding:12px; background:rgba(0,0,0,.03);
+}
+.supplies-item{ display:flex; align-items:center; gap:8px; min-width:0; }
+.supplies-item .label{ color:#6b7280; white-space:nowrap; }
+.supplies-item .value{ color:inherit; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.supplies-speaker{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.supplies-speaker .left{ display:flex; align-items:center; gap:8px; min-width:0; }
+.supplies-speaker .checks{ margin-left:auto; display:flex; gap:10px; }
+.supplies-speaker .cb{ position:relative; display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; }
+.supplies-speaker .cb input{ position:absolute; opacity:0; width:28px; height:28px; margin:0; cursor:pointer; }
+.supplies-speaker .cb span{ width:22px; height:22px; border-radius:6px; border:2px solid #6b7280; display:inline-block; background:#fff; }
+.supplies-speaker .cb input:checked + span{ background:#2dd4bf; border-color:transparent; box-shadow:inset 0 0 0 3px rgba(0,0,0,.25); }
+@media (max-width: 420px){
+  .supplies-row{ grid-template-columns: 1fr; }
+  .supplies-speaker{ flex-wrap:wrap; }
+  .supplies-speaker .checks{ width:100%; justify-content:flex-end; }
+}
+</style></head>
+  <body class="bg-gradient-to-b from-brand-50 to-white dark:from-slate-900 dark:to-slate-950 text-slate-800 dark:text-slate-100">
+    <!-- Header -->
+    <header class="sticky top-0 z-40 border-b border-slate-200/70 dark:border-slate-800/70 k-glass">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3">
+        <i data-lucide="file-text" class="w-6 h-6"></i>
+        <a href="#" class="font-bold text-lg">강철공무원 러닝페스타</a>
+        <span class="text-sm opacity-80 hidden sm:inline">보은 · 괴산 · 청주 | 11. 1.(토) ~ 11. 2.(일)</span>
+        <div class="ml-auto flex items-center gap-2">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 opacity-60"></i>
+            <input id="q" placeholder="일정 검색…" class="pl-9 pr-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/90 dark:bg-slate-900/80 focus:outline-none focus:ring-2 focus:ring-brand-500/60">
+          </div>
+          <button id="toggleTheme" class="inline-flex items-center gap-2 rounded-xl px-4 py-2 border border-slate-300 dark:border-slate-700 hover:shadow hover:translate-y-[-1px] transition bg-white/80 dark:bg-slate-900/70">
+            <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:inline"></i>
+            <span class="hidden sm:inline">테마</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8 space-y-10">
+      <!-- Hero -->
+      <section class="k-card k-glass k-tilt p-6 border border-slate-200/70 dark:border-slate-800/70">
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-accent-600 text-white shadow">
+            <i data-lucide="calendar" class="w-5 h-5"></i>
+          </div>
+          <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">강철공무원 러닝페스타</h1>
+        </div>
+        <p class="opacity-90 mt-2">11. 1.(토) ~ 2.(일) / 보은, 괴산, 청주</p>
+        <p class="text-sm opacity-70 mt-1">업데이트: 2025-10-22</p>
+      </section>
+
+      <!-- DAY 1 -->
+      <section class="space-y-3">
+        <div class="flex items-center gap-3">
+          <div class="w-2 h-2 rounded-full bg-brand-500"></div>
+          <h2 class="text-xl font-semibold">DAY 1</h2>
+        </div>
+        <div class="k-card k-glass p-4 border border-slate-200/70 dark:border-slate-800/70 k-timeline">
+          <div id="day1" class="space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- DAY 2 -->
+      <section class="space-y-3">
+        <div class="flex items-center gap-3">
+          <div class="w-2 h-2 rounded-full bg-accent-600"></div>
+          <h2 class="text-xl font-semibold">DAY 2</h2>
+        </div>
+        <div class="k-card k-glass p-4 border border-slate-200/70 dark:border-slate-800/70 k-timeline">
+          <div id="day2" class="space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- Shopping -->
+      <section class="k-card k-glass p-4 border border-slate-200/70 dark:border-slate-800/70">
+        <div class="flex items-center gap-2 mb-3">
+          <div class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-brand-500/90 text-white shadow">
+            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+          </div>
+          <h3 class="text-lg font-semibold">쇼핑리스트</h3>
+        </div>
+        <div id="shopping" class="grid sm:grid-cols-2 md:grid-cols-3 gap-2"></div>
+      </section>
+
+      <!-- Checklist -->
+      <section class="k-card k-glass p-4 border border-slate-200/70 dark:border-slate-800/70">
+        <div class="flex items-center gap-2 mb-3">
+          <div class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-accent-600 text-white shadow">
+            <i data-lucide="check-square" class="w-4 h-4"></i>
+          </div>
+        <h3 class="text-lg font-semibold">준비물 체크리스트</h3>
+<div class="supplies-row" role="group" aria-label="준비물 체크리스트">
+  <div class="supplies-item"><span class="label">마시멜로</span><span class="value">(소정)</span></div>
+  <div class="supplies-item"><span class="label">고구마 및 은박지</span><span class="value">(상훈)</span></div>
+  <div class="supplies-speaker" aria-label="스피커(성주)">
+    <div class="left"><span class="label">스피커</span><span class="value">(성주)</span></div>
+    <div class="checks" role="group" aria-label="스피커 점검 3개">
+      <label class="cb"><input type="checkbox" aria-label="스피커 점검 1"><span></span></label>
+      <label class="cb"><input type="checkbox" aria-label="스피커 점검 2"><span></span></label>
+      <label class="cb"><input type="checkbox" aria-label="스피커 점검 3"><span></span></label>
+    </div>
+  </div>
+</div>
+
+          <span id="progress" class="ml-auto inline-flex items-center text-xs px-2 py-1 rounded-full border border-slate-300/70 dark:border-slate-700/70 bg-white/70 dark:bg-slate-900/60">0/0</span>
+        </div>
+        <div id="checklist" class="grid sm:grid-cols-2 md:grid-cols-3 gap-2"></div>
+      </section>
+
+      <footer class="text-sm opacity-80 py-6 text-center">
+        © 2025 강철공무원 러닝페스타
+      </footer>
+    </main>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('q').addEventListener('input', (e) => renderDays(e.target.value));
+        document.getElementById('toggleTheme').addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          themeStore.set(isDark ? 'dark' : 'light');
+        });
+      });
+      function init() {
+        renderDays();
+        renderShopping();
+        renderChecklist();
+        lucide.createIcons();
+      }
+      init();
+    </script>
+  
+<script>(function(){
+  var t = document.querySelector('.title') || document.querySelector('h1');
+  if(t){
+    var st = window.getComputedStyle(t);
+    if(st.writingMode && st.writingMode !== 'horizontal-tb'){
+      t.style.writingMode='horizontal-tb'; t.style.textOrientation='mixed';
+    }
+  }
+})();</script>
+</body>
+</html>
